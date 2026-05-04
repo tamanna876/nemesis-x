@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0f172a;
+  --color-neonGreen: #00ff9f;
+  --color-neonRed: #ff3b3b;
+  --color-neonYellow: #facc15;
+  --color-cardBg: rgba(255, 255, 255, 0.05);
+
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  
+  --blur-xs: 2px;
+}
+
+:root {
+  --background: #0f172a;
+  --neon-green: #00ff9f;
+  --neon-red: #ff3b3b;
+  --neon-yellow: #facc15;
+  --text-primary: #00ffcc;
+}
+
+[data-theme='matrix'] {
+  --background: #000805;
+  --neon-green: #00ff41;
+  --text-primary: #0dff00;
+  --text-muted: #003b00;
+  --border-muted: #003b00;
+  --bg-panel: rgba(0, 5, 2, 0.9);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: white;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl shadow-xl transition-all duration-300;
+  }
+  
+  .glass-hover {
+    @apply hover:bg-white/10 hover:border-white/20 hover:shadow-2xl hover:scale-[1.02];
+  }
+
+  .neon-glow-green {
+    filter: drop-shadow(0 0 8px var(--neon-green));
+  }
+
+  .neon-glow-red {
+    filter: drop-shadow(0 0 8px var(--neon-red));
+  }
+
+  .neon-border-red {
+    @apply border border-neonRed shadow-[0_0_15px_rgba(255,59,59,0.3)];
+  }
+
+  .panic-overlay {
+    @apply fixed inset-0 bg-red-900/40 backdrop-blur-sm z-[9999] pointer-events-none flex items-center justify-center;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+.scanline {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--neon-green), transparent);
+  opacity: 0.1;
+  animation: scanline 8s linear infinite;
+  pointer-events: none;
+}
