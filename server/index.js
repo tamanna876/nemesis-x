@@ -22,7 +22,7 @@ const { trackNavigation } = require('./middleware/telemetry');
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server, {
-  cors: { origin: FRONTEND_URL, credentials: true }
+  cors: { origin: true, credentials: true }
 });
 
 logger.setIo(io);
@@ -34,7 +34,7 @@ app.set('trust proxy', 1);
 app.use(firewallCheck);
 app.use('/api/', apiLimiter);
 // TEMPORARY: Allow all origins for development
-app.use(cors({ origin: true, credentials: true }));
+app.use(cors());
 app.use(express.json());
 app.use(cookieParser());
 
