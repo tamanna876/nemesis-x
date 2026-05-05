@@ -33,7 +33,8 @@ app.set('trust proxy', 1);
 
 app.use(firewallCheck);
 app.use('/api/', apiLimiter);
-app.use(cors({ origin: FRONTEND_URL, credentials: true }));
+// TEMPORARY: Allow all origins for development
+app.use(cors({ origin: true, credentials: true }));
 app.use(express.json());
 app.use(cookieParser());
 
