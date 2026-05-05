@@ -36,4 +36,47 @@ router.post('/permissions', authorize('permissions', 'MANAGE'), adminController.
 router.post('/panic', authorize('system', 'PANIC'), adminController.triggerPanic);
 router.post('/simulate-attack', authorize('system', 'MANAGE'), adminController.simulateAttack);
 
+
+// Anomaly Detection Model Training & Testing
+
+const { trainAnomalyModel, predictAnomaly } = require('../services/anomalyDetectionService');
+const { generateComplianceReport, getDPDPChecklist, exportAuditDocumentation } = require('../services/complianceService');
+// Compliance: Generate report (POST /api/admin/compliance/report)
+router.post('/compliance/report', async (req, res) => {
+	// Expects { auditLogs: [...] }
+	const { auditLogs } = req.body;
+	const dpdpChecklist = getDPDPChecklist();
+	const report = generateComplianceReport(auditLogs, dpdpChecklist);
+	res.json(report);
+});
+
+// Compliance: Get DPDP checklist (GET /api/admin/compliance/dpdp)
+router.get('/compliance/dpdp', (req, res) => {
+	res.json(getDPDPChecklist());
+});
+
+// Compliance: Export audit logs (POST /api/admin/compliance/export)
+router.post('/compliance/export', (req, res) => {
+	// Expects { auditLogs: [...] }
+	const { auditLogs } = req.body;
+	const filePath = exportAuditDocumentation(auditLogs);
+	res.json({ filePath });
+});
+
+// Train anomaly model (POST /api/admin/anomaly/train)
+router.post('/anomaly/train', async (req, res) => {
+	// Expects { data: [[...], [...], ...] }
+	const { data } = req.body;
+	const result = await trainAnomalyModel(data);
+	res.json(result);
+});
+
+// Predict anomaly (POST /api/admin/anomaly/predict)
+router.post('/anomaly/predict', async (req, res) => {
+	// Expects { sample: [...] }
+	const { sample } = req.body;
+	const result = await predictAnomaly(sample);
+	res.json(result);
+});
+
 module.exports = router;

@@ -7,6 +7,8 @@ const authService = require('../services/authService');
 const riskService = require('../services/riskService');
 const geoService = require('../services/geoService');
 const anomalyService = require('../services/anomalyService');
+const { predictAnomaly } = require('../services/anomalyDetectionService');
+const { sendAllAlerts } = require('../services/alertService');
 const mfaUtils = require('../utils/mfa');
 const logger = require('../utils/logger');
 const { sendSuccess, sendError } = require('../utils/response');
@@ -44,9 +46,34 @@ const login = async (req, res, next) => {
       return sendError(res, message, 401);
     }
 
-    // 3. Risk Assessment (simplified for brevity, keeping existing logic)
-    // ... risk checks ...
-    const riskScore = 0; // Placeholder for now
+    // 3. Risk Assessment (with anomaly detection)
+    let riskScore = 0;
+    if (user && user.activity_vector) {
+      // Example: user.activity_vector is an array of numbers representing user behavior
+      try {
+        const anomalyResult = await predictAnomaly(user.activity_vector);
+        if (anomalyResult && anomalyResult.score !== undefined) {
+          riskScore = anomalyResult.anomaly ? 90 : Math.max(0, 50 - anomalyResult.score * 10);
+          // If anomaly detected, trigger alerts
+          if (anomalyResult.anomaly) {
+            sendAllAlerts({
+              type: 'ANOMALY_DETECTED',
+              details: {
+                username: user.username,
+                ip,
+                city: geo.city,
+                country: geo.country,
+                reason: 'Anomalous login behavior detected.'
+              },
+              phone: user.phone,
+              whatsapp: user.whatsapp
+            });
+          }
+        }
+      } catch (e) {
+        // fallback to default riskScore
+      }
+    }
 
     // 4. Force Password Change check
     if (user.force_password_change) {

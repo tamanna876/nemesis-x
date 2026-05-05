@@ -11,6 +11,7 @@ const { PORT, FRONTEND_URL, NODE_ENV } = require('./config/constants');
 const authRoutes = require('./routes/auth');
 const adminRoutes = require('./routes/admin');
 const db = require('./database');
+const userRoutes = require('./routes/user');
 const { apiLimiter } = require('./middleware/rateLimiter');
 const { firewallCheck } = require('./middleware/firewall');
 const logger = require('./utils/logger');
@@ -43,6 +44,7 @@ app.use(honeypotRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/soar', soarRoutes);
+app.use('/api/user', userRoutes);
 app.use(trackNavigation);
 
 app.get('/api/health', (req, res) => res.json({ success: true, status: 'NEMESIS-X_CORE_ACTIVE' }));
