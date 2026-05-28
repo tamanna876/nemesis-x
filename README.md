@@ -75,10 +75,33 @@ npm run dev
 | **Dashboard** | Real-time overview of security environment | ✅ ACTIVE |
 | **Threat Map** | Global visualization of attack vectors | ✅ ACTIVE |
 | **Sessions** | Granular control over active user sessions | ✅ ACTIVE |
-| **Anomaly** | Behavioral threat detection logic | ✅ ACTIVE |
+| **Anomaly** | AI-powered behavioral & anomaly detection (Python microservice, scikit-learn) | ✅ ACTIVE |
+| **Alerts** | Real-time Email, SMS, WhatsApp alerts (mocked, ready for Twilio/Fast2SMS/Nodemailer) | ✅ ACTIVE |
+| **Compliance** | DPDP checklist, audit export, compliance dashboard (React) | ✅ ACTIVE |
+| **Alert Settings** | User-configurable alert channels (UI + backend API) | ✅ ACTIVE |
 | **Audit Logs** | Tamper-evident forensic activity tracking | ✅ ACTIVE |
 
 ---
 
+---
+
+## 🧠 AI & Anomaly Detection
+- **Python microservice** (Flask + scikit-learn) for user behavior baseline and anomaly scoring
+- **Node.js integration** for real-time risk assessment during login and activity
+
+## 🚨 Real-Time Alerts
+- **Email, SMS, WhatsApp**: Alerts sent to admins on high-risk/anomalous activity (mocked, ready for production APIs)
+- **User alert settings**: Admins/users can set their preferred alert channels in the UI
+
+## 📝 Compliance & Reporting
+- **Compliance Dashboard**: React component for DPDP checklist, audit export, and compliance reporting
+- **API endpoints** for compliance features and audit log export
+
+## 🖥️ Frontend UI Modules
+- **AlertBanner**: Real-time alert display
+- **AnomalyStatus**: Visual risk/anomaly indicator
+- **AlertSettings**: User/admin alert channel configuration
+- **ComplianceDashboard**: Full compliance/reporting UI
+
 ## 📌 Conclusion
-NEMESIS-X serves as a comprehensive demonstration of modern security engineering, combining aesthetic UI design with robust backend logic. It is optimized for cybersecurity simulation and high-stakes administrative monitoring.
+NEMESIS-X serves as a comprehensive demonstration of modern security engineering, combining aesthetic UI design with robust backend logic, AI-driven anomaly detection, real-time alerting, and compliance automation. It is optimized for cybersecurity simulation and high-stakes administrative monitoring.

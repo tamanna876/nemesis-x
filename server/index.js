@@ -34,8 +34,11 @@ app.set('trust proxy', 1);
 
 app.use(firewallCheck);
 app.use('/api/', apiLimiter);
-// TEMPORARY: Allow all origins for development
-app.use(cors());
+// Configure CORS: restrict in production to the configured FRONTEND_URL and allow credentials for cookie auth
+const corsOptions = process.env.NODE_ENV === 'production'
+  ? { origin: FRONTEND_URL, credentials: true }
+  : { origin: true, credentials: true };
+app.use(cors(corsOptions));
 app.use(express.json());
 app.use(cookieParser());
 

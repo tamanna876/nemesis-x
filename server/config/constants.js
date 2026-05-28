@@ -20,8 +20,9 @@ module.exports = {
   
   COOKIE_OPTIONS: {
     httpOnly: true,
+    // In production, when frontend is hosted on a different domain, cookies must be secure and SameSite=None
     secure: process.env.NODE_ENV === 'production',
-    sameSite: 'Lax',
+    sameSite: process.env.COOKIE_SAME_SITE || (process.env.NODE_ENV === 'production' ? 'None' : 'Lax'),
     path: '/'
   }
 };

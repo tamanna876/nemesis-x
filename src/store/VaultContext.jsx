@@ -1,6 +1,9 @@
 // src/store/VaultContext.jsx
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
+// Allow the frontend to target an API base via Vite env or fall back to relative paths
+const API_BASE = import.meta.env.VITE_API_BASE || '';
+
 const VaultContext = createContext();
 
 export const VaultProvider = ({ children }) => {
@@ -18,6 +21,8 @@ export const VaultProvider = ({ children }) => {
     const secureFetch = async (url, options = {}) => {
         const defaultOptions = {
             headers: { 'Content-Type': 'application/json' },
+            // include credentials so cookie-based auth works across domains when allowed by CORS
+            credentials: 'include',
             ...options,
         };
         
@@ -47,7 +52,7 @@ export const VaultProvider = ({ children }) => {
 
     const checkAuth = async () => {
         try {
-            const res = await secureFetch('http://localhost:3000/api/auth/status');
+            const res = await secureFetch(`${API_BASE}/api/auth/status`);
             if (res.ok) {
                 const data = await res.json();
                 setUser(data.user);
@@ -67,7 +72,7 @@ export const VaultProvider = ({ children }) => {
     }, []);
 
     const login = async (username, password) => {
-        const res = await secureFetch('http://localhost:3000/api/auth/login', {
+        const res = await secureFetch(`${API_BASE}/api/auth/login`, {
             method: 'POST',
             body: JSON.stringify({ username, password }),
         });
@@ -88,7 +93,7 @@ export const VaultProvider = ({ children }) => {
     };
 
     const logout = async () => {
-        await secureFetch('http://localhost:3000/api/auth/logout', { method: 'POST' });
+        await secureFetch(`${API_BASE}/api/auth/logout`, { method: 'POST' });
         setUser(null);
         setIsAuthenticated(false);
     };
@@ -97,7 +102,7 @@ export const VaultProvider = ({ children }) => {
         setPanicMode(true);
         // In a real app, we would hit a backend endpoint to kill all sessions
         try {
-            await secureFetch('http://localhost:3000/api/admin/sessions/all', { method: 'DELETE' });
+            await secureFetch(`${API_BASE}/api/admin/sessions/all`, { method: 'DELETE' });
         } catch (e) {}
     };
 
